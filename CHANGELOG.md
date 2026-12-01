@@ -3,6 +3,32 @@
 All notable changes to the VMSP Toolkit Appliance. Each release ships as a
 new OVA on the [Releases](../../releases) page with a SHA256 checksum.
 
+## v3.1.0 — updates in place, your own certificate, VCF 9.1.2
+
+- Signed update bundles: *Settings › Update* or `toolkit update` checks the
+  signature and every file, shows what changes, snapshots state, switches
+  over and checks health; a failed update returns to the previous release.
+  `toolkit rollback` and *Roll back* return to the kept release
+- Settings export and import: an encrypted `.tkx` with instances, settings,
+  risk acceptances and pins (scan history optional); never passwords or the
+  appliance's keys. `vmsp-toolkit-export-3.0.py` writes the same file on a
+  3.0.1 or 3.0.2 appliance
+- *Settings › Appliance certificate*: signing request on the appliance,
+  install the CA-signed certificate, import PEM or .pfx, new self-signed,
+  back to the previous one (also `toolkit cert previous` on the console)
+- VCF 9.1.2: upgrade precheck targets the newer releases SDDC Manager lists;
+  SoS results older than 7 days no longer pass; kubectl 1.35.10; a hint when
+  port 6443 is blocked; a clear message when SDDC Manager has no password
+  expiry
+- *Remember on this appliance* keeps VCF logins across restarts and updates
+  (off by default, root-only, never exported)
+- Web UI rebuilt under a strict content security policy, every value
+  escaped; status by shape and colour, phone-width tables, worker size
+  warning below management.large (issue #3)
+- Security hardening: root password required at deploy, pinned vCenter
+  certificate in govc, tighter web service sandbox, TLS checked for image
+  registries, post-quantum SSH key exchange
+
 ## v3.0.1 — first public 3.0 release
 
 - One product name, **VMSP Toolkit** (the Assurance Edition name is gone)
